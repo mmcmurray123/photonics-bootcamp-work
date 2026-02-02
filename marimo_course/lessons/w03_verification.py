@@ -2121,7 +2121,7 @@ def _(doc_callout_list, mo, show_klayout):
         ordered=True,
         items=[
             "Open your GDS file: File → Open",
-            "Load the EBeam technology: SiEPIC → Technology → Load EBeam",
+            'Load the EBeam technology: File → Layout Properties, set Technology to "EBeam - x.x.x"',
             "Press <strong>V</strong> on your keyboard (or SiEPIC → Verification → Layout Check)",
             "Review any error markers that appear on the layout",
             "For detailed DRC: SiEPIC → Verification → DRC (batch)",
@@ -2273,7 +2273,7 @@ def _(mo, show_klayout):
     mo.md(r"""
     ### What's Next
 
-    - **Week 4**: Advanced layout techniques and routing discipline
+    - **Week 4**: Ring resonators
     - **Homework**: Implement the verification workflow on your own MZI design
     - **Resources**:
         - [SiEPIC-EBeam PDK Documentation](https://github.com/SiEPIC/SiEPIC_EBeam_PDK)
