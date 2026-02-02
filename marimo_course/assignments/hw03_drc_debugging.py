@@ -26,7 +26,9 @@ def _():
     inject_css(mo)
 
     doc_badges, doc_callout_html, doc_callout_list = make_doc_helpers(mo)
-    return doc_callout_list, doc_callout_html, header, make_health_refresh_button, mo
+
+    print('')
+    return doc_callout_html, doc_callout_list, header, mo
 
 
 @app.cell(hide_code=True)
@@ -54,19 +56,19 @@ def _(header, mo):
 def _(doc_callout_list, mo):
     overview_md = mo.md(
         r"""
-<a id="overview"></a>
-## Overview
+    <a id="overview"></a>
+    ## Overview
 
-This homework is about the verification loop:
+    This homework is about the verification loop:
 
-1. Run DRC on a GDS file.
-2. Read the error report (.lyrdb).
-3. Locate the geometry that caused the error.
-4. Fix the layout.
-5. Re-run DRC until it is clean.
+    1. Run DRC on a GDS file.
+    2. Read the error report (.lyrdb).
+    3. Locate the geometry that caused the error.
+    4. Fix the layout.
+    5. Re-run DRC until it is clean.
 
-This assignment focuses on **silicon photonics layouts** (Si + PinRec + DevRec + Floorplan).
-"""
+    This assignment focuses on **silicon photonics layouts** (Si + PinRec + DevRec + Floorplan).
+    """
     )
 
     doc_callout_list(
@@ -112,13 +114,14 @@ def _(mo):
 
 @app.cell
 def _(mo):
+
     username = mo.ui.text(
-        value="your_username",
+        value="mmcmurray123",
         label="Username (used only for filenames below)",
         full_width=False,
     )
     hw02_gds_path = mo.ui.text(
-        value="openEBL-2026-02/submissions/EBeam_your_username.gds",
+        value="openEBL-2026-02/submissions/EBeam_mmcmurray123.gds",
         label="HW02 submission GDS path",
         full_width=True,
     )
@@ -137,6 +140,7 @@ def _(doc_callout_html, hw02_gds_path, mo, run_hw02_drc):
     import subprocess as _subprocess
     from pathlib import Path as _Path
     import xml.etree.ElementTree as _ET
+    import io
 
     _out = []
     mo.stop(run_hw02_drc.value == 0, mo.md(""))
@@ -185,16 +189,16 @@ def _(doc_callout_html, hw02_gds_path, mo, run_hw02_drc):
         for k, v in sorted(_counts.items())
     )
     _table = f"""
-<table style="width: 100%; border-collapse: collapse; margin-top: 8px;">
-  <thead>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 8px;">
+      <thead>
     <tr style="background:#f0f0f0">
       <th style="padding:6px;border:1px solid #ddd;text-align:left">Category</th>
       <th style="padding:6px;border:1px solid #ddd;text-align:center">Count</th>
     </tr>
-  </thead>
-  <tbody>{_rows or "<tr><td colspan='2' style='padding:6px;border:1px solid #ddd'>No items</td></tr>"}</tbody>
-</table>
-"""
+      </thead>
+      <tbody>{_rows or "<tr><td colspan='2' style='padding:6px;border:1px solid #ddd'>No items</td></tr>"}</tbody>
+    </table>
+    """
 
     _out.append(
         mo.callout(
@@ -248,7 +252,7 @@ def _(mo):
         label="HW03 artifacts folder",
         full_width=True,
     )
-    return artifacts_dir
+    return (artifacts_dir,)
 
 
 @app.cell
@@ -263,7 +267,7 @@ def _(artifacts_dir, mo, username):
 
 
 @app.cell
-def _(artifacts_dir, mo, username):
+def _(artifacts_dir, username):
     import subprocess as _subprocess
     from pathlib import Path as _Path
     import xml.etree.ElementTree as _ET
@@ -295,7 +299,6 @@ def _(artifacts_dir, mo, username):
         base.mkdir(parents=True, exist_ok=True)
         safe_user = username.value.strip() or "user"
         return base / f"{safe_user}_{name}.gds"
-
     return out_path, run_drc
 
 

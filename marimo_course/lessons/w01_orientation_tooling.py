@@ -2,6 +2,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
+#   "gdsfactory==9.29.1",
 #   "marimo>=0.17.0",
 #   "pyzmq",
 # ]
@@ -9,7 +10,7 @@
 
 import marimo
 
-__generated_with = "0.18.4"
+__generated_with = "0.19.0"
 app = marimo.App()
 
 
@@ -615,6 +616,7 @@ def _():
 
 @app.cell
 def _():
+    import gdsfactory
     return
 
 

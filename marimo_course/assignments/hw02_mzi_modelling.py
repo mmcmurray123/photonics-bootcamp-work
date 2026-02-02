@@ -9,7 +9,7 @@
 
 import marimo
 
-__generated_with = "0.18.4"
+__generated_with = "0.19.4"
 app = marimo.App()
 
 
@@ -54,12 +54,13 @@ def fsr_estimate_nm(*, wl0_nm: float, ng: float, delta_L_um: float) -> float | N
     """
     if wl0_nm <= 0 or ng <= 0 or delta_L_um <= 0:
         return None
-    return None
+
+    return wl0_nm**2/(ng*delta_L_um*1e3)
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
+    mo.md("""
     ## Task 1 — Implement `fsr_estimate_nm`
 
     Implement `fsr_estimate_nm` above, then run the simple checks below (next cell).
@@ -77,15 +78,15 @@ def _(mo):
     ng_check = 4.19
 
     delta_L_um_values = (10.0, 20.0, 50.0)
-    md_str = ""
+    answers = []
     for delta_L_um_i in delta_L_um_values:
-        fsr_nm_i = fsr_estimate_nm(wl0_nm=wl0_nm_check, ng=ng_check, delta_L_um=delta_L_um_i)
-        md_str += (
+        fsr_nm_i = fsr_estimate_nm(wl0_nm=wl0_nm_check, ng=ng_check,delta_L_um=delta_L_um_i)
+        answers.append(
             f"- λ0={wl0_nm_check:.0f} nm, ng={ng_check:.2f}, ΔL={delta_L_um_i:.0f} µm → "
-            f"FSR = `{fsr_nm_i}` nm\n"
-        )
+        f"FSR = `{fsr_nm_i}` nm")
 
-    mo.md(md_str)
+    mo.md("\n".join(answers))
+
     return
 
 
@@ -113,8 +114,8 @@ def _(mo):
     ng = 4.19
     measurement_span_nm = 100.0
 
-    chosen_delta_L_um = 25.0
-    justification = "Replace this with a short paragraph."
+    chosen_delta_L_um = 50.0
+    justification = "I want to see plenty of fringes that are not too close to one another with these parameters, in my simulation, I see about in the visualization over 5 full oscillations, and the prediction in in this cell lines up well also"
 
     # === DO NOT EDIT BELOW (unless you want to) ===
     predicted_fsr_nm = fsr_estimate_nm(wl0_nm=wl0_nm, ng=ng, delta_L_um=chosen_delta_L_um)
@@ -145,8 +146,21 @@ def _(mo):
 
     Replace the bullets below with your answer:
 
-    - How does your layout choice (ΔL) show up in the measured spectrum (FSR)?
-    - Name one reason a measured spectrum might deviate from the ideal analytic model.
+    **How does your layout choice (ΔL) show up in the measured spectrum (FSR)?**
+
+        The measured FSR is inversley proportional to the length difference.
+
+        I explain more below, but the tldr version of my answer is that a given difference in wavelength $\Delta \lambda$ becomes more significant as $\Delta L$ increases, and the number of wavelengths for which constructive interference occurs in the interferometer increases (thus making the FSR narrower and narrower).
+
+          A clear way to think about it for me is this: Let's say you have an interferometer. You send two wavelengths through the system, and calculate two phase differences at the output caused because of some path length difference in the system
+
+          The larger wavelength has a smaller spatial frequency (less wavelengths fit in the path it travels), and therefore less cycles of phase are picked up as it experiences the path length difference and interferes with itself. The opposite is true for the smaller wavelength.
+
+        So it makes sense that the differnce between the two phase differences measured at the output of the interferometer increases as the difference in wavelengths increases, and the effect of this difference is "magnified" by the path length difference, and since this phase difference can be wrapped into multiples of $2\pi$, the number of instances of constructive interference occurs across your wavelength band.
+
+    **Name one reason a measured spectrum might deviate from the ideal analytic model.**
+
+        One reason could be effective index $n_{\text{eff}}$ might actually vary from what we input in our simulation due to differences in the environment (like temperature) and fabrication error.
     """)
     return
 
