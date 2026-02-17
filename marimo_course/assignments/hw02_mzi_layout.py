@@ -29,7 +29,6 @@ def _():
     # <<<<<<< Updated upstream
     # =======
     import os
-
     return (mo,)
 
 
@@ -161,7 +160,6 @@ def _(mo):
     )
 
 
-
     return (
         base_length,
         delta_length_um,
@@ -199,7 +197,7 @@ def _(
 
     import gdsfactory as gf  
     from gdsfactory.technology import LayerMap  
-  
+
     class OpenEBL_Layers(LayerMap):  
         """Custom layer mapping for your PDK."""  
 
@@ -212,7 +210,7 @@ def _(
         PINREC: Layer = (1, 10)  # Port/pins recognition  
         WAVEGUIDE: Layer = (1, 99)  # Waveguide guiding shape  
         SEM: Layer = (200, 0)  # SEM image requests  
-  
+
     # Use in your PDK  
     LAYERS = OpenEBL_Layers
 
@@ -233,31 +231,13 @@ def _(
     else:
         gf.pdk.get_generic_pdk().activate()
 
-    # # add splitter component
-    # splitter = import_gds(splitter_path, cellname=splitter_cell, rename_duplicated_cells=True)
-    # add_ports_from_markers_center(splitter, pin_layer=LAYERS.PINREC, port_layer=LAYERS.SI)
-    # auto_rename_ports_orientation(splitter)
-    # splitter.remove_layers(layers=[LAYERS.PINREC, LAYERS.DEVREC], recursive=True)
-    # splitter.name = f"{splitter_cell}_splitter"
-
-
-
-
-    # # add the grating coupler 
-    # gc = import_gds(gc_path, cellname=gc_cell, rename_duplicated_cells=True)
-    # add_ports_from_markers_center(gc, pin_layer=LAYERS.PINREC, port_layer=LAYERS.SI)
-    # auto_rename_ports_orientation(gc)
-    # gc.remove_layers(layers=[LAYERS.PINREC,LAYERS.DEVREC], recursive=True)
-    # gc.name = f"{gc_cell}_gc"
-
-
     # Splitter - FIXED  
     splitter = import_gds(splitter_path, cellname=splitter_cell, rename_duplicated_cells=True)  
     add_ports_from_markers_center(splitter, pin_layer=LAYERS.PINREC, port_layer=LAYERS.SI)  
     auto_rename_ports_orientation(splitter)  
     splitter.remove_layers(layers=[LAYERS.PINREC, LAYERS.DEVREC], recursive=True)  # ← CORRECTED  
     splitter.name = f"{splitter_cell}_splitter"  
-  
+
     # Grating coupler - ALREADY CORRECT    
     gc = import_gds(gc_path, cellname=gc_cell, rename_duplicated_cells=True)  
     add_ports_from_markers_center(gc, pin_layer=LAYERS.PINREC, port_layer=LAYERS.SI)  
@@ -290,7 +270,7 @@ def _(
         gc_rotated = gf.functions.rotate(gc, rotation)  
     else:  
         gc_rotated = gc  
-  
+
     def select_mzi_ports(ports):  
         """Select the 4 MZI optical ports."""  
         return [ports[name] for name in ["o1", "o2", "o3", "o4"] if name in ports]  
@@ -317,7 +297,7 @@ def _(
 
 
     port_names = [mzi_input.name, mzi_out_through.name, mzi_out_cross.name]  
-  
+
 
     c = gf.routing.add_fiber_array(  
         component=mzi,  
@@ -355,7 +335,6 @@ def _(
         ]
     )
     preview
-
 
     return (c,)
 
@@ -474,7 +453,6 @@ def _(c, mo):
     c.add_label(text="MZI", position=(xmin, ymin - 10.0), layer=(10, 0))
 
     mo.md("Added PinRec/DevRec/Text/Floorplan layers to the layout.")
-
 
     return
 
@@ -717,7 +695,7 @@ def _(base_length, delta_length_um, mo):
             status_badges,
         ]
     )
-    # >>>>>>> Stashed changes
+
     return
 
 

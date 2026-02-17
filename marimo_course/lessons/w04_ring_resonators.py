@@ -21,7 +21,6 @@ app = marimo.App()
 @app.cell
 def _():
     import marimo as mo
-
     return (mo,)
 
 
@@ -502,7 +501,6 @@ def _(mo):
 @app.cell
 def _(
     arm_length_um,
-    coupling,
     delta_L_um,
     lambda0_nm,
     loss_db_per_cm,

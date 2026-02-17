@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>SiEPIC-EBeam-PDK DRC</description>
+ <original-file/>
+ <generator>drc: script='/home/matthew/photonics562/Photonics-Bootcamp/marimo_course/scripts/SiEPIC_EBeam_batch.drc'</generator>
+ <top-cell>Unnamed_176</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>Devices</name>
+   <description>Devices cannot be overlapping</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Boundary</name>
+   <description>devices are out of boundary</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Si_width</name>
+   <description>Si minimum feature size violation; min 60 nm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Si_space</name>
+   <description>Si minimum space violation; min 60 nm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>SiN_width</name>
+   <description>SiN minimum feature size violation; min 120 nm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>SiN_space</name>
+   <description>SiN minimum space violation; min 120 nm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M1_width</name>
+   <description>M1 minimum feature size violation; min 3 µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M1_space</name>
+   <description>M1 minimum space violation; min 3 µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M2_width</name>
+   <description>M2 minimum feature size violation; min 5 µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M2_space</name>
+   <description>M2 minimum space violation; min 8 µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>MLOpen_width</name>
+   <description>MLOpen minimum feature size violation; min 10 µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>MLOpen_space</name>
+   <description>MLOpen minimum space violation; min 10 µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M2_M1_overlap</name>
+   <description>M2 minimum overlap with M1 violation; min 3 µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>SiEPIC-1a</name>
+   <description>Warning: Possible waveguide mismatch or waveguide disconnect: PinRec must enclose only one waveguide material.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>DT_Metal_separation</name>
+   <description>DT-Metal minimum separation violation; min 20 µm</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>Unnamed_176</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (174.95,-10.584;174.9,-10.586)|(174.9,-10.522;174.95,-10.524)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (174.95,10.524;174.9,10.522)|(174.9,10.586;174.95,10.584)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (184.95,10.522;184.9,10.524)|(184.9,10.584;184.95,10.586)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (4.9,10.552;4.8,10.556)|(4.8,10.616;4.9,10.62)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (4.9,-10.62;4.8,-10.616)|(4.8,-10.556;4.9,-10.552)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (184.95,-10.586;184.9,-10.584)|(184.9,-10.524;184.95,-10.522)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-175.147,-10.605;-175.25,-10.6)|(-175.25,-10.54;-175.147,-10.536)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-175.147,10.535;-175.25,10.54)|(-175.25,10.6;-175.147,10.604)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-4.9,10.556;-5,10.552)|(-5,10.62;-4.9,10.616)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-184.875,10.54;-184.978,10.535)|(-184.978,10.604;-184.875,10.6)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-184.875,-10.6;-184.978,-10.605)|(-184.978,-10.536;-184.875,-10.54)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-4.9,-10.616;-5,-10.62)|(-5,-10.552;-4.9,-10.556)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-5.075,-99.464;-5.087,-99.465)|(-5.087,-99.395;-5.075,-99.396)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-5.075,-120.604;-5.087,-120.605)|(-5.087,-120.535;-5.075,-120.536)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (174.825,-120.586;174.768,-120.589)|(174.768,-120.519;174.825,-120.522)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (174.825,-99.478;174.768,-99.481)|(174.768,-99.411;174.825,-99.414)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (185.007,-99.481;184.95,-99.478)|(184.95,-99.414;185.007,-99.411)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (4.912,-99.465;4.9,-99.464)|(4.9,-99.396;4.912,-99.395)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (4.912,-120.605;4.9,-120.604)|(4.9,-120.536;4.912,-120.535)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>Si_width</category>
+   <cell>Unnamed_176</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (185.007,-120.589;184.95,-120.586)|(184.95,-120.522;185.007,-120.519)</value>
+   </values>
+  </item>
+ </items>
+</report-database>

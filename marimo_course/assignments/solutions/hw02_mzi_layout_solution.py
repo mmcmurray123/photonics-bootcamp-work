@@ -331,7 +331,7 @@ def _(
     fig_layout = c.plot()
     plt_layout.show()
     mo.md("### Layout preview (MZI + grating couplers)")
-    return (c,)
+    return c, gf
 
 
 @app.cell(hide_code=True)
@@ -367,7 +367,7 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(c, mo):
+def _(c, gf, mo):
     mo.stop(
         c is None,
         mo.md("No layout available yet.")
@@ -445,6 +445,18 @@ def _(c, mo):
 
     c.add_label(text="TOP", position=(xmin, ymax + 10.0), layer=(10, 0))
     c.add_label(text="MZI", position=(xmin, ymin - 10.0), layer=(10, 0))
+
+    # Generate connectivity error markers to see the exact overlap location 
+
+    c.flatten()
+    lyrdb = c.connectivity_check(port_types=["optical", "elecctrical"])  
+
+    # Save error markers for KLayout  
+    filepath = gf.config.home / "errors.lyrdb"  
+    lyrdb.save(str(filepath))  
+
+    # Open in KLayout with error markers highlighted  
+    gf.show(c, lyrdb=filepath)
 
     mo.md("Added PinRec/DevRec/Text/Floorplan layers to the layout.")
     return

@@ -3,7 +3,7 @@
  <description>SiEPIC-EBeam-PDK DRC</description>
  <original-file/>
  <generator>drc: script='/home/matthew/photonics562/Photonics-Bootcamp/marimo_course/scripts/SiEPIC_EBeam_batch.drc'</generator>
- <top-cell>Unnamed_1014</top-cell>
+ <top-cell>Unnamed_14</top-cell>
  <tags>
  </tags>
  <categories>
@@ -100,7 +100,7 @@
  </categories>
  <cells>
   <cell>
-   <name>Unnamed_1014</name>
+   <name>Unnamed_14</name>
    <variant/>
    <layout-name/>
    <references>
